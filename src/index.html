@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RMRP COMMANDER</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #101217;
+      color: #e7e9ee;
+      font-family: Arial, sans-serif;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    aside {
+      width: 245px;
+      padding: 28px 18px;
+      background: #171a21;
+      border-right: 1px solid #292d36;
+    }
+
+    .logo {
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 45px;
+    }
+
+    .logo span {
+      color: #bd4545;
+    }
+
+    .section-title {
+      color: #777f8d;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin: 25px 10px 12px;
+    }
+
+    .nav-item {
+      padding: 13px 12px;
+      margin: 5px 0;
+      border-radius: 6px;
+      color: #aeb4c0;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: white;
+      background: #302126;
+      border-left: 3px solid #bd4545;
+    }
+
+    main {
+      flex: 1;
+      padding: 38px;
+    }
+
+    .topline {
+      color: #858d9b;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-size: 29px;
+      margin: 12px 0;
+    }
+
+    .subtitle {
+      color: #9299a5;
+      margin-bottom: 35px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #191d25;
+      border: 1px solid #303540;
+      border-radius: 9px;
+      padding: 25px;
+      min-height: 145px;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      margin-top: 0;
+    }
+
+    .card p {
+      color: #9299a5;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .accent {
+      color: #c44b4b;
+    }
+
+    .status {
+      margin-top: 35px;
+      padding: 17px;
+      border: 1px solid #303540;
+      border-radius: 8px;
+      color: #9299a5;
+      font-size: 13px;
+    }
+
+    max-width: 700px {
+      aside { width: 180px; }
+      main { padding: 22px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="logo">RMRP <span>COMMANDER</span></div>
+
+      <div class="section-title">ГЛАВНОЕ</div>
+      <div class="nav-item active">⌂ Главная</div>
+      <div class="nav-item">▣ Мой профиль</div>
+      <div class="nav-item">◈ Организации</div>
+
+      <div class="section-title">БАЗА ЗНАНИЙ</div>
+      <div class="nav-item">▤ Законы и правила</div>
+      <div class="nav-item">▤ Документы</div>
+      <div class="nav-item">⌕ Поиск</div>
+
+      <div class="section-title">ИНСТРУМЕНТЫ</div>
+      <div class="nav-item">✦ ИИ-помощник</div>
+      <div class="nav-item">⚙ Настройки</div>
+    </aside>
+
+    <main>
+      <div class="topline">TACTICAL CONTROL SYSTEM / VERSION 0.1</div>
+      <h1>Панель управления</h1>
+      <div class="subtitle">
+        Единая система управления служебной и организационной информацией RMRP.
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h2>Мой профиль</h2>
+          <p>Личная информация, организация, должность и история деятельности.</p>
+          <span class="accent">ПРОФИЛЬ НЕ НАСТРОЕН</span>
+        </div>
+
+        <div class="card">
+          <h2>Организации</h2>
+          <p>Государственные структуры и криминальные объединения.</p>
+          <span class="accent">БАЗА ОРГАНИЗАЦИЙ</span>
+        </div>
+
+        <div class="card">
+          <h2>Законы и правила</h2>
+          <p>Единая база законов, внутренних уставов и регламентов.</p>
+          <span class="accent">БАЗА ДОКУМЕНТОВ</span>
+        </div>
+
+        <div class="card">
+          <h2>ИИ-помощник</h2>
+          <p>Поиск информации и ответы с указанием источников.</p>
+          <span class="accent">ОЖИДАЕТ НАСТРОЙКИ</span>
+        </div>
+      </div>
+
+      <div class="status">
+        ● СИСТЕМА ЗАПУЩЕНА
+        
+
+        RMRP COMMANDER — независимый информационный помощник.
+      </div>
+
+
+	</main>
+  </div>
+</body>
+</html>
