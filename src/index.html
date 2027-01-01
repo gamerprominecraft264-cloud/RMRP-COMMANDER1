@@ -370,19 +370,25 @@
     }
 
     form.addEventListener('submit', async (event) => {
-      event.preventDefault();
+  event.preventDefault();
 
-      const profile = Object.fromEntries(
-        new FormData(form).entries()
-      );
+  const profile = {
+    characterName: form.querySelector('[name="characterName"]').value,
+    organization: form.querySelector('[name="organization"]').value,
+    department: form.querySelector('[name="department"]').value,
+    rank: form.querySelector('[name="rank"]').value,
+    position: form.querySelector('[name="position"]').value,
+    joinedAt: form.querySelector('[name="joinedAt"]').value
+  };
 
-      try {
-        await window.commander.saveProfile(profile);
-        status.textContent = '✓ ПРОФИЛЬ УСПЕШНО СОХРАНЁН';
-      } catch (error) {
-        status.textContent = 'Ошибка сохранения: ' + error.message;
-      }
-    });
+  try {
+    await window.commander.saveProfile(profile);
+    status.textContent = '✓ ПРОФИЛЬ УСПЕШНО СОХРАНЁН';
+  } catch (error) {
+    console.error('Ошибка сохранения профиля:', error);
+    status.textContent = 'Ошибка сохранения: ' + error.message;
+  }
+});
 
     return;
   }
