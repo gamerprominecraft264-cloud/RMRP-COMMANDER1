@@ -409,6 +409,16 @@
     </div>
   `;
 }
-  </script>
+
+navItems.forEach(item => {
+  item.addEventListener('click', () => {
+    navItems.forEach(nav => nav.classList.remove('active'));
+    item.classList.add('active');
+
+    const name = item.textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '');
+    openPage(name);
+  });
+});
+</script>
 </body>
 </html>
