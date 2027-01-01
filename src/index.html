@@ -266,45 +266,103 @@
       }
     };
 
-    function openPage(name) {
-      if (name === 'Главная') {
-        main.innerHTML = homeContent;
-        return;
+    async function openPage(name) {
+  if (name === 'Главная') {
+    main.innerHTML = homeContent;
+    return;
+  }
+
+  if (name === 'Мой профиль') {
+    main.innerHTML = `
+      <div class="topline">TACTICAL CONTROL SYSTEM / PROFILE</div>
+      <h1>Личный профиль</h1>
+      <div class="subtitle">
+        Данные твоего персонажа в RMRP.
+      </div>
+
+      <div class="card">
+        <form id="profileForm">
+          <label>Имя персонажа</label>
+          <input name="characterName" placeholder="Например, John Smith">
+
+          <label>Организация</label>
+          <input name="organization" placeholder="Название организации">
+
+          <label>Подразделение</label>
+          <input name="department" placeholder="Название подразделения">
+
+          <label>Звание</label>
+          <input name="rank" placeholder="Текущее звание">
+
+          <label>Должность</label>
+          <input name="position" placeholder="Текущая должность">
+
+          <label>Дата вступления</label>
+          <input name="joinedAt" type="date">
+
+          <button type="submit">СОХРАНИТЬ ПРОФИЛЬ</button>
+          <p id="profileStatus"></p>
+        </form>
+      </div>
+    `;
+
+    const form = document.getElementById('profileForm');
+    const status = document.getElementById('profileStatus');
+
+    try {
+      const profile = await window.commander.loadProfile();
+
+      for (const [key, value] of Object.entries(profile)) {
+        const field = form.elements.namedItem(key);
+
+        if (field && typeof value === 'string') {
+          field.value = value;
+        }
       }
-
-      const page = pages[name];
-      if (!page) return;
-
-      main.innerHTML = `
-        <div class="topline">TACTICAL CONTROL SYSTEM / RMRP COMMANDER</div>
-        <h1>${page.title}</h1>
-        <div class="subtitle">${page.subtitle}</div>
-        <div class="cards">
-          ${page.cards.map(card => `
-            <div class="card">
-              <h2>${card[0]}</h2>
-              <p>${card[1]}</p>
-              <span class="accent">РАЗДЕЛ В РАЗРАБОТКЕ</span>
-            </div>
-          `).join('')}
-        </div>
-        <div class="status">
-          ● СИСТЕМА ЗАПУЩЕНА
-
-          RMRP COMMANDER — независимый информационный помощник.
-        </div>
-      `;
+    } catch (error) {
+      status.textContent = 'Ошибка загрузки профиля: ' + error.message;
     }
 
-    navItems.forEach(item => {
-		item.addEventListener('click', () => {
-			navItems.forEach(nav => nav.classList.remove('active'));
-			item.classList.add('active');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
 
-			const name = item.textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '');
-			openPage(name);
-		});
-	});
+      const profile = Object.fromEntries(
+        new FormData(form).entries()
+      );
+
+      try {
+        await window.commander.saveProfile(profile);
+        status.textContent = '✓ ПРОФИЛЬ УСПЕШНО СОХРАНЁН';
+      } catch (error) {
+        status.textContent = 'Ошибка сохранения: ' + error.message;
+      }
+    });
+
+    return;
+  }
+
+  const page = pages[name];
+  if (!page) return;
+
+  main.innerHTML = `
+    <div class="topline">TACTICAL CONTROL SYSTEM / RMRP COMMANDER</div>
+    <h1>${page.title}</h1>
+    <div class="subtitle">${page.subtitle}</div>
+    <div class="cards">
+      ${page.cards.map(card => `
+        <div class="card">
+          <h2>${card[0]}</h2>
+          <p>${card[1]}</p>
+          <span class="accent">РАЗДЕЛ В РАЗРАБОТКЕ</span>
+        </div>
+      `).join('')}
+    </div>
+    <div class="status">
+      ● СИСТЕМА ЗАПУЩЕНА
+      RMRP COMMANDER — независимый информационный помощник.
+    </div>
+  `;
+}
   </script>
 </body>
 </html>
