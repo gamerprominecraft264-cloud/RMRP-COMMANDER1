@@ -1,4 +1,5 @@
 const { app, BrowserWindow } = require('electron');
+const path = require('node:path');
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -10,6 +11,7 @@ function createWindow() {
     backgroundColor: '#101217',
     autoHideMenuBar: true,
     webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: false,
       contextIsolation: true
     }
